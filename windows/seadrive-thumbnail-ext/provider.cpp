@@ -88,21 +88,6 @@ bool SeadriveThumbnailProvider::isFileCached(const std::string& path)
     return cached;
 }
 
-bool SeadriveThumbnailProvider::canGenThumbnail (const std::string& path)
-{
-    std::string ext = path.substr(path.find_last_of('.') + 1);
-    for (int i = 0; i < ext.size(); i++) {
-        ext[i] = std::tolower(ext[i]);
-    }
-    if (!ext.compare ("png") || !ext.compare("jpeg") || !ext.compare("jpg") ||
-        !ext.compare("ico") || !ext.compare("bmp") || !ext.compare("tif") ||
-        !ext.compare("tiff") || !ext.compare("gif") || !ext.compare("pdf")) {
-        return true;
-    }
-
-    return false;
-}
-
 // Gets a thumbnail image and alpha type. The GetThumbnail is called with the
 // largest desired size of the image, in pixels. Although the parameter is
 // called cx, this is used as the maximum size of both the x and y dimensions.
@@ -124,13 +109,10 @@ IFACEMETHODIMP SeadriveThumbnailProvider::GetThumbnail(UINT cx, HBITMAP *phbmp,
             return hresult;
         }
         return pThumbProvider->GetThumbnail (cx, phbmp, pdwAlpha);
-    } else if (!canGenThumbnail (current_file_)) {
-        return E_FAIL;
     } else {
         std::string png_path;
         seafile::FetchThumbnailCommand fetch_thumbnail_cmd(current_file_, cx);
         if (!fetch_thumbnail_cmd.sendAndWait(&png_path) || png_path.empty()) {
-            seaf_ext_log("send get thumbnail commmand failed");
             return E_FAIL;
         }
 

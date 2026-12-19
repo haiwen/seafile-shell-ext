@@ -32,7 +32,6 @@ protected:
     ~SeadriveThumbnailProvider();
 
 private:
-    bool canGenThumbnail(const std::string& path);
     bool isFileCached(const std::string& path);
     HRESULT extractWithGDI(LPCWSTR pfilePath, HBITMAP *hbmap);
 
