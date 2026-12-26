@@ -107,7 +107,7 @@ STDAPI DllRegisterServer(void)
 
     wchar_t buf[MAX_PATH] = {'\0'};
     GetEnvironmentVariableW(L"SEADRIVE_EXT_DEBUG", buf, MAX_PATH);
-    // When installing seadrive, InprocServer will be registered, so only when debugging, register it when registing dll.
+    // When installing seadrive, InprocServer will be registered, so only when debugging, register it when registering dll.
     if (wcslen(buf) != 0) {
         // Register the extension appid.
         hr = RegisterShellApp(CLSID_SeadriveExtensionAppID, L"SeaDrive Shell Extensions");

@@ -100,12 +100,12 @@ IFACEMETHODIMP SeadriveThumbnailProvider::GetThumbnail(UINT cx, HBITMAP *phbmp,
     WTS_ALPHATYPE *pdwAlpha)
 {
     HRESULT hresult;
-    // When the file has beed cached, use the default thumbnail handler.
+    // When the file has been cached, use the default thumbnail handler.
     if (isFileCached(current_file_)) {
         IThumbnailProvider *pThumbProvider;
         hresult = _item->BindToHandler (NULL, BHID_ThumbnailHandler, IID_PPV_ARGS(&pThumbProvider));
         if (hresult != S_OK) {
-            seaf_ext_log ("Failed to bind to thumbnail handler\n", );
+            seaf_ext_log ("Failed to bind to thumbnail handler\n");
             return hresult;
         }
         return pThumbProvider->GetThumbnail (cx, phbmp, pdwAlpha);
