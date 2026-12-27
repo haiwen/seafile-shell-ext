@@ -201,7 +201,7 @@ bool AppletConnection::sendWithReconnect(const std::string& cmd)
         } else if (!connected_ && connect()) {
             // Retry one more time when connection is broken. This normally
             // happens when seafile client was restarted.
-            seaf_ext_log ("reconnected to seafile cient");
+            seaf_ext_log ("reconnected to seafile client");
             if (writeRequest(cmd)) {
                 return true;
             }
